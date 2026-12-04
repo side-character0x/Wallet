@@ -1,0 +1,31 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-widht, initial-scale=1.0">
+    <title>SignUp Page</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; text-align: center; font-weight: bold; margin-top: 1rem; margin-bottom: 0;">Welcome to Wallet</h1>
+    <h2 style="font-size: 1.8rem; font-weight: 500; text-align: center; margin-top: 0;">"Your Finance assistant is just behind the door"</h2>
+    <p style="margin-top: 3rem; font-size: 2rem; ">Fill the details below;</p>
+    <hr>
+    {% if error %}
+    <p style="font-size: 2rem; color: red;"><b>Username</b> is already taken!</p>
+    <hr>
+    {% endif %}
+    <form action="/signup" method="post">
+        <table style="font-size: 2rem;">
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="name" placeholder="Set your username" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="text" name="password" placeholder="Set your password" required></td>
+            </tr>
+            <!-- confirm password -->
+        </table>
+        <button type="submit" style="font-size: 1.3rem;">Sign Up</button>
+        <hr>
+        <p style="font-size: 2rem;">Already have an account?<a href="/login">Login</a></p>
+    </form>
+</body>

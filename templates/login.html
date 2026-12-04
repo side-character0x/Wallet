@@ -1,0 +1,30 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; font-weight: bold; text-align: center; margin-bottom: 0;">"Welcome Back"</h1>
+    <h2 style="font-size: 2rem; text-align: center; font-weight: 500; margin-top: 0;">Let's Log you in!</h2>
+    <p style="font-size: 2rem; font-weight: 500; margin-top: 3rem;">Enter your Details here:</p>
+    <hr>
+    {% if error %}
+    <p style="font-size: 2rem; color: red; ">Either the <b>Username</b> or <b>Password</b> is incorrect!</p>
+    <hr>
+    {% endif %}
+    <form action="/login" method="post">
+        <table style="font-size: 2rem;">
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="name" placeholder="Enter your username" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="text" name="password" placeholder="Enter your password" required></td>
+            </tr>
+        </table>
+        <button type="submit" style="font-size: 1.3rem">Login</button>
+        <hr>
+        <p style="font-size: 2rem; margin-top: 0;">Don't have an account? <a href="/signup">Register</a></p>
+    </form>
+</body>

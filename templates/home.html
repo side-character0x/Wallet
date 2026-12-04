@@ -1,0 +1,36 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; font-weight: bold; text-align: center; margin-bottom: 0;">WALLET</h1>
+    <h2 style="font-size: 1.8rem; font-weight: 500; text-align: center; margin-top: 0;">"Presenting the Era of Personal Finanace"</h2>
+    <hr>
+    <p style="display: flex; font-size: 2rem;">
+        <span style="flex: 1;">Welcome {{username}} </span>
+        <span style="flex: 1;text-align: right;">Balance: {{balance}} </span>
+    </p>
+    <hr>
+    {% if income_added %}
+    <p style="font-size: 2rem; color: greenyellow; text-align: center;">Income Added Successfully!</p>
+    <hr>
+    {% endif %}
+    {% if expense_added %}
+    <p style="font-size: 2rem; color: greenyellow; text-align: center;">Expense Added Successfully!</p>
+    <hr>
+    {% endif %}
+    <p>What's next!</p>
+    <hr>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; width: 90%; margin: auto;">
+        <div style="border: 2px solid black; border-radius: 4px; text-align: center;">
+            <a href="/income" style="font-size: 1.7rem;">Add Income</a>
+        </div>
+        <div style="border: 2px solid black; border-radius: 4px; text-align: center;">
+            <a href="/expense" style="font-size: 1.7rem;">Add Expense</a>
+        </div>
+        <div style="border: 2px solid black; border-radius: 4px; text-align: center;">
+            <a href="/transactions" style="font-size: 1.7rem;">Transactions</a>
+        </div>
+    </div>
+</body>

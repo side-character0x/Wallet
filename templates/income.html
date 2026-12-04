@@ -1,0 +1,30 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income</title>
+</head>
+<body>
+    <h1 style="font-size: 2.5rem; font-weight: bold; margin-top: 2rem; text-align: center; "><u>Let's add Your Money to the Wallet</u></h1>
+    <hr>
+    <p style="font-size: 2rem; margin-top: 3rem; margin-bottom: 0; ">Key details here;</p>
+    <hr>
+    <form action="/income" method="post">
+        <table style="font-size: 2rem; ">
+            <tr>
+                <td><b>Income Amount:</b></td>
+                <td><input type="number" name="amount" placeholder="Enter the Income amount" required></td>
+            </tr>
+            <tr>
+                <td><b>Income Source:</b></td>
+                <td><input type="text" name="source" placeholder="Enter the Income Source"></td>
+            </tr>
+            <tr>
+                <td><b>Remarks:</b></td>
+                <td><input type="text" name="remarks" placeholder="Any Remarks?"></td>
+            </tr>
+        </table>
+        <button type="submit" style="font-size: 1.3rem; margin-top: 1rem;">Submit</button>
+    </form>
+    <hr>
+    <a href="/home" style="font-size: 2rem; margin-top: 1rem;">Back</a>
+</body>

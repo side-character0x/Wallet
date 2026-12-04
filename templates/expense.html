@@ -1,0 +1,32 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; font-weight: bold; text-align: center; margin-top: 2rem; text-decoration: underline;">Reducing the Wallet!</h1>
+    <hr>
+    <p style="font-size: 2rem; margin-top: 3rem; margin-bottom: 0;">Details goes here:</p>
+    <hr>
+    <form action="/expense" method="post">
+        <table style="font-size: 2rem;">
+            <tr>
+                <td style="font-weight: bold;">Expense Amount:</td>
+                <td><input type="number" name="amount" placeholder="Enter the expense amount" required>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Expense Category:</td>
+                <td><input type="text" name="category" placeholder="Enter the expense category">
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;">Remarks:</td>
+                <td><input type="text" name="remarks" placeholder="Any Remarks?"></td>
+            </tr>
+        </table>
+        <button style="margin-top: 1rem; font-size: 1.3rem; ">Submit</button>
+    </form>
+    <hr>
+    <a href="/home" style="font-size: 2rem; margin-top: 1rem;">Back</a>
+</body>

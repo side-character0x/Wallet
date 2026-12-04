@@ -1,0 +1,27 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; font-weight: bold; text-decoration: underline; text-align: center; margin-top: 2rem;">Transations History</h1>
+    <hr>
+    <p style="font-size: 1.5rem;">Below is your Money Flow;</p>
+    <hr>
+    <table border="1" style="font-size: 1.5rem; border: 1px solid black; justify-content: center; text-align: center; border-collapse: collapse;">
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Source/Category</th>
+            <th>Remarks</th>
+        </tr>
+        {% for data in history %}
+        <tr>
+            <td>{{data[0]}} </td>
+            <td>{{data[1]}} </td>
+            <td>{{data[2]}} </td>
+            <td>{{data[3]}} </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
