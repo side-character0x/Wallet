@@ -2,12 +2,14 @@ from flask import Flask, render_template, redirect, session, request, Blueprint
 from db import Database
 from wallet_auth import auth
 from wallet_features import features
+from balance_errors import errors
 
 app=Flask(__name__)
 app.secret_key="secret"
 
 app.register_blueprint(auth)
 app.register_blueprint(features)
+app.register_blueprint(errors)
 
 @app.route("/")
 def root():

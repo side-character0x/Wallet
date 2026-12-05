@@ -6,21 +6,29 @@ features=Blueprint("features",__name__)
 @features.route("/income", methods=["GET","POST"])
 def income():
     if request.method=="POST":
-        income=request.form.get("amount")
+        income=int(request.form.get("amount"))
         source=request.form.get("source") or "None"
         remarks=request.form.get("remarks") or "None"
-        Database().add_income(session["user_id"], income, source, remarks)
-        return render_template("home.html", income_added=True)
+        user_id=session["user_id"]
+        balance=Database().get_balance(user_id)+income
+        Database().add_income(user_id, "Income", income, source, remarks, balance)
+        username=session["username"]
+        return render_template("home.html", income_added=True, username=username, balance=balance)
     return render_template("income.html")
 
 @features.route("/expense", methods=["GET","POST"])
 def expense():
     if request.method=="POST":
-        expense=request.form.get("amount")
+        expense=int(request.form.get("amount"))
         category=request.form.get("category") or "None"
         remarks=request.form.get("remarks") or "None"
-        Database().add_expense(session["user_id"], expense, category, remarks)
-        return render_template("home.html", expense_added=True)
+        user_id=session["user_id"]
+        username=session["username"]
+        current_balance=Database().get_balance(user_id)-expense
+        if current_balance<0:
+            return render_template("balance_warning.html", current_balance=current_balance+expense, expense=expense)
+        Database().add_expense(user_id, "Expense", expense, category, remarks, current_balance)
+        return render_template("home.html", expense_added=True, username=username, balance=current_balance)
     return render_template("expense.html")
 
 @features.route("/transactions")

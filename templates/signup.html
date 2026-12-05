@@ -12,6 +12,10 @@
     <p style="font-size: 2rem; color: red;"><b>Username</b> is already taken!</p>
     <hr>
     {% endif %}
+    {% if confirm_error %}
+    <p style="color: red; font-size: 2rem;">Please check your <b>Password</b></p>
+    <hr>
+    {% endif %}
     <form action="/signup" method="post">
         <table style="font-size: 2rem;">
             <tr>
@@ -20,9 +24,12 @@
             </tr>
             <tr>
                 <td>Password:</td>
-                <td><input type="text" name="password" placeholder="Set your password" required></td>
+                <td><input type="password" name="password" placeholder="Set your password" required></td>
             </tr>
-            <!-- confirm password -->
+            <tr>
+                <td>Confirm Password:</td>
+                <td><input type="password" name="confirm" placeholder="{{'Confirm Password' if not confirm_error else 'Password does not match'}}" required></td>
+            </tr>
         </table>
         <button type="submit" style="font-size: 1.3rem;">Sign Up</button>
         <hr>

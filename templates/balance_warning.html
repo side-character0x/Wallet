@@ -1,0 +1,23 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warning</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; font-weight: bold; color: red; text-align: center; margin-top: 2rem;">INSUFFICIENT BALANCE!</h1>
+    <hr>
+    <p style="font-size: 2rem; margin-top: 2rem; font-weight: 500;">The expense you just initiated exceeded your current balance</p>
+    <hr>
+    <div style="display: flex; font-size: 2rem;">
+        <p style="flex: 1; text-align: left;">Expense Amount: {{expense}} </p>
+        <p style="flex: 1; text-align: right;">Current Balance: {{current_balance}} </p>
+    </div>
+    <hr>
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+        <span><button style="font-size: 1.5rem;"><a href="/expense" style="color: inherit; text-decoration: none;"> Wrong Input</a></button></span>
+        <span><button style="font-size: 1.5rem;"><a href="/home" style="color: inherit; text-decoration: none;"> Cancel Transaction</a></button></span>
+        <span><button style="font-size: 1.5rem;"><a href="/borrowed" style="text-decoration: none; color: inherit;"></a> Borrowed Money</button></span>
+        <span><button style="font-size: 1.5rem;"><a href="/loan" style="color: inherit; text-decoration: none;"></a> Loaned Money</button></span>
+        <span><button style="font-size: 1.5rem;"><a href="/income" style="color: inherit; text-decoration: none;"></a> Missed Income</button></span>
+    </div>
+</body>

@@ -14,13 +14,24 @@
             <th>Amount</th>
             <th>Source/Category</th>
             <th>Remarks</th>
+            <th>Balance</th>
         </tr>
         {% for data in history %}
-        <tr>
+        <tr
+        {% if data[0]=='Income' %}
+        style="background-color: greenyellow;"
+        {% elif data[0]=='Expense' %}
+        style="background-color: orangered;"
+        {% elif data[0]=='Borrow' %}
+        style="background-color: skyblue;"
+        {% elif data[0]=='Loan' %}
+        style="background-color: yellow;"
+        {% endif %}>
             <td>{{data[0]}} </td>
             <td>{{data[1]}} </td>
             <td>{{data[2]}} </td>
             <td>{{data[3]}} </td>
+            <td>{{data[4]}} </td>
         </tr>
         {% endfor %}
     </table>

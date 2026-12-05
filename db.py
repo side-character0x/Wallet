@@ -6,7 +6,7 @@ class Database:
         self.conn.row_factory=sqlite3.Row
         self.cur=self.conn.cursor()
         self.cur.execute("CREATE TABLE IF NOT EXISTS auth(id INTEGER PRIMARY KEY, username TEXT, password TEXT)")
-        self.cur.execute("CREATE TABLE IF NOT EXISTS user_history(user_id INTEGER, type TEXT, amount INTEGER, field TEXT, remarks TEXT)")
+        self.cur.execute("CREATE TABLE IF NOT EXISTS user_history(user_id INTEGER, type TEXT, amount INTEGER, field TEXT, remarks TEXT, balance INTEGER)")
         self.cur.execute("CREATE TABLE IF NOT EXISTS user_data(user_id INTEGER, balance INTEGER)")
 
     def check_username(self,username):
@@ -39,35 +39,25 @@ class Database:
         self.conn.close()
         return db_data["id"]
 
-    def add_income(self,user_id,amount,source,remarks):
-        self.cur.execute("INSERT INTO user_data(user_id, type, amount, field, remarks) VALUES(?,?,?,?,?)",(user_id,"Income", amount, source, remarks))
+    def add_income(self,user_id, type,amount,source,remarks,balance):
+        self.cur.execute("INSERT INTO user_history(user_id, type, amount, field, remarks, balance) VALUES(?,?,?,?,?,?)",(user_id,type, amount, source, remarks, balance))
+        self.cur.execute("UPDATE user_data SET balance=balance+? WHERE user_id=?",(amount, user_id))
         self.conn.commit()
         self.conn.close()
         return
 
-    def add_expense(self, user_id, amount, category, remarks):
-        self.cur.execute("INSERT INTO user_data(user_id, type, amount, field, remarks) VALUES(?,?,?,?,?)",(user_id,"Expense", amount, category, remarks))
+    def add_expense(self, user_id, type, amount, category, remarks, balance):
+        self.cur.execute("INSERT INTO user_history(user_id, type, amount, field, remarks, balance) VALUES(?,?,?,?,?,?)",(user_id,type, amount, category, remarks, balance))
+        self.cur.execute("UPDATE user_data SET balance=balance=? WHERE user_id=?",(amount, user_id))
         self.conn.commit()
         self.conn.close()
         return
 
     def get_transactions(self, user_id):
-        db_data=self.cur.execute("SELECT * FROM user_data WHERE user_id=?",(user_id,)).fetchall()
-        user_data=[[data["type"],data["amount"],data["field"],data["remarks"]] for data in db_data]
+        db_data=self.cur.execute("SELECT * FROM user_history WHERE user_id=?",(user_id,)).fetchall()
+        user_data=[[data["type"],data["amount"],data["field"],data["remarks"],data["balance"]] for data in db_data]
         self.conn.close()
         return user_data
-
-    def add_balance(self, user_id, amount):
-        self.cur.execute("UPDATE user_data SET balance=balance+? WHERE user_id=?",(amount,user_id))
-        self.conn.commit()
-        self.conn.close()
-        return
-
-    def reduce_balance(self, user_id, amount):
-        self.cur.execute("UPDATE user_data SET balance=balance-? WHERE user_id=?",(amount,user_id))
-        self.conn.commit()
-        self.conn.close()
-        return
 
     def get_balance(self,user_id):
         db_data=self.cur.execute("SELECT balance FROM user_data WHERE user_id=?",(user_id,)).fetchone()

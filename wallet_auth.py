@@ -22,8 +22,11 @@ def signup():
         return render_template("signup.html")
     username=request.form.get("name")
     password=request.form.get("password")
+    confirm=request.form.get("confirm")
     if Database().check_username(username):
         return render_template("signup.html", error=True)
+    if not password==confirm:
+        return render_template("signup.html", confirm_error=True)
     Database().add_user(username,password)
     session["username"]=username
     return redirect("/home")
