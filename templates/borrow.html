@@ -1,0 +1,26 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; margin-top: 2rem; font-weight: bold; text-align: center; ">Look Like Money was Borrowed!</h1>
+    <hr>
+    <p style="margin-top: 3rem; font-size: 2rem;">Please fill the details here:</p>
+    <hr>
+    <form action="/borrow" method="post">
+        <table style="font-size: 2rem;">
+            <tr>
+                <td>Amount:</td>
+                <td><input type="number" name="amount" placeholder="Amount of Borrowed money"></td>
+            </tr>
+            <tr>
+                <td>Sender:</td>
+                <td><input type="text" name="sender" placeholder="Source of Borrow"></td>
+            </tr>
+        </table>
+        <button style="font-size: 1.3rem; margin-top: 1rem;">Submit</button>
+    </form>
+    <hr>
+    <a href="/home" style="font-size: 2rem; margin-top: 1rem;">Back</a>
+</body>

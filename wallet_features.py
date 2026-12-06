@@ -11,7 +11,7 @@ def income():
         remarks=request.form.get("remarks") or "None"
         user_id=session["user_id"]
         balance=Database().get_balance(user_id)+income
-        Database().add_income(user_id, "Income", income, source, remarks, balance)
+        Database().add_transaction(user_id, "Income", income, source, remarks, balance)
         username=session["username"]
         return render_template("home.html", income_added=True, username=username, balance=balance)
     return render_template("income.html")
@@ -27,7 +27,7 @@ def expense():
         current_balance=Database().get_balance(user_id)-expense
         if current_balance<0:
             return render_template("balance_warning.html", current_balance=current_balance+expense, expense=expense)
-        Database().add_expense(user_id, "Expense", expense, category, remarks, current_balance)
+        Database().add_transaction(user_id, "Expense", expense, category, remarks, current_balance)
         return render_template("home.html", expense_added=True, username=username, balance=current_balance)
     return render_template("expense.html")
 
@@ -36,3 +36,5 @@ def transactions():
     user_id=session["user_id"]
     history=Database().get_transactions(user_id)
     return render_template("transactions.html", history=history)
+
+

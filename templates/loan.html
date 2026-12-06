@@ -1,0 +1,30 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="wdith=device-width, initial-scale=1.0">
+    <title>Loan</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; margin-top: 2rem; font-weight: bold; text-align: center;">Adding Loan to your Wallet</h1>
+    <hr>
+    <p style="font-size: 2rem; margin-top: 3rem; ">Details here</p>
+    <hr>
+    <form action="/loan" method="post">
+        <table style="font-size: 2rem;">
+            <tr>
+                <td>Amount:</td>
+                <td><input type="number" name="amount" placeholder="Enter the loan amount" required></td>
+            </tr>
+            <tr>
+                <td>Lender:</td>
+                <td><input type="text" name="loaner" placeholder="Source of loan"></td>
+            </tr>
+            <tr>
+                <td>Interest Rate:</td>
+                <td><input type="number" name="interest" placeholder="Rate per minutes."></td>
+            </tr>
+        </table>
+        <button type="submit" style="font-size: 1.5rem; margin-top: 1rem;">Submit</button>
+        <hr>
+        <a href="/home" style="font-size: 2rem;">Back</a>
+    </form>
+</body>

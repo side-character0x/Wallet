@@ -6,18 +6,25 @@ errors=Blueprint("balance_errors",__name__)
 @errors.route("/borrow", methods=["GET","POST"])
 def borrow():
     if request.method=="POST":
-        amount=request.form.get("amount")
+        amount=int(request.form.get("amount"))
         sender=request.form.get("sender") or "Unknown"
-        Database().add_income(session["user_id"],"Borrow",amount, "Borrowed", f"Borrowed from {sender}")
+        user_id=session["user_id"]
+        balance=Database().get_balance(user_id)+amount
+        Database().add_transaction(session["user_id"],"Borrow",amount, "Borrowed", f"Borrowed from {sender}", balance)
+        return redirect("/home")
     return render_template("borrow.html")
 
 @errors.route("/loan", methods=["GET","POST"])
 def loan():
     if request.method=="POST":
-        amount=request.form.get("amount")
+        amount=int(request.form.get("amount"))
         loaner=request.form.get("loaner") or "Unknown"
         interest=request.form.get("interest") or 0
-        Database().add_income(session["user_id"],"Loan", amount, "Loaned", f"Loan from {loaner} at {interest}/minutes")
+        user_id=session["user_id"]
+        balance=Database().get_balance(user_id)+amount
+        Database().add_loan(user_id, amount, interest)
+        Database().add_transaction(user_id,"Loan", amount, "Loaned", f"Loan from {loaner} at interest {interest}%", balance)
+        return redirect("/home")
     return render_template("loan.html")
 
 
