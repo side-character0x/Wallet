@@ -1,0 +1,39 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details</title>
+</head>
+<body>
+<h1 style="font-size: 3rem; text-align: center; font-weight: bold; margin-top: 2rem;">Detailed Inspection</h1>
+<hr>
+<div style="display: flex; font-size: 2rem;">
+    <p style="text-align: left; flex: 1;"><b>Username:</b>{{username}} </p>
+    <p style="text-align: right; flex: 1;"><b>Balance:</b>{{balance}} </p>
+</div>
+<hr>
+{% if not data_list %}
+<p style="font-size: 2.5rem; color: red; text-align: center; margin-top: 4rem;">No Transaction made yet!</p>
+{% else %}
+<table border="1" style="font-size: 2rem; border: 1px solid black; border-collapse: collapse;">
+    <tr>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Source</th>
+        <th>Remarks</th>
+        <th>Date</th>
+    </tr>
+    {% for data in data_list %}
+    <tr>
+        <td>{{data[0]}}</td>
+        <td>{{data[1]}}</td>
+        <td>{{data[2]}}</td>
+        <td>{{data[3]}}</td>
+        <td>{{data[4]}}</td>
+        <td>{{data[5]}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+<hr>
+<a href="/dashboard" style="font-size: 2rem; margin-top: 1rem;">Back</a>
+</body>

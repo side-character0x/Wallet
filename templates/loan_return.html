@@ -1,0 +1,32 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan return</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; margin-top: 2rem; text-align: center; font-weight: bold;">Time to Return the loan</h1>
+    <hr>
+    <p style="font-size: 2rem; margin-top: 3rem;">Please select the returned Loan</p>
+    <hr>
+    <form action="/loan_return_data" method="post">
+        <table border="1" style="font-size: 2rem; border-collapse: collapse; border: 1px solid black;">
+            <tr>
+                <th>Mark</th>
+                <th>Loan Amount</th>
+                <th>Interest</th>
+                <th>Issue Time</th>
+            </tr>
+            {% for data in loan_data %}
+                <tr>
+                    <td><input type="radio" name="check" value="{{data[0]}}/{{data[1]}}"></td>
+                    <td>{{data[1]}} </td>
+                    <td>{{data[2]}} </td>
+                    <td>{{data[3]}} </td>
+                </tr>
+            {% endfor %}
+        </table>
+        <button type="submit" style="font-size: 1.5rem; margin-top: 1rem;">Submit</button>
+    </form>
+    <hr>
+    <a href="/home" style="font-size: 2rem; margin-top: 1rem;">Back</a>
+</body>

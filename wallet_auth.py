@@ -23,10 +23,12 @@ def signup():
     username=request.form.get("name")
     password=request.form.get("password")
     confirm=request.form.get("confirm")
+    currency=request.form.get("currency")
     if Database().check_username(username):
         return render_template("signup.html", error=True)
     if not password==confirm:
         return render_template("signup.html", confirm_error=True)
-    Database().add_user(username,password)
+    Database().add_user(username,password,currency)
     session["username"]=username
+    session["currency"]=currency
     return redirect("/home")

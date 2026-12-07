@@ -1,0 +1,44 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1 style="font-size: 3rem; text-align: center; font-weight: bold; margin-top: 2rem;">Wallet Dashboard</h1>
+    <hr>
+    <div style="font-size: 2rem; display: flex;">
+        <p style="text-align: left; flex: 1;"><b>Username</b>: {{username}} </p>
+        <p style="text-align: right; flex: 1;"><b>User Id:</b> {{user_id}} </p>
+    </div>
+    <hr>
+    <p style="font-size: 2rem; margin-bottom: 1rem;">Last {{"30" if not interval else interval}} days </p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 1.5rem; gap: 4%; padding: 1rem;">
+        <div style="text-align: center; border: 1px solid black; border-radius: 9px; padding: 0.3rem;">
+            <b style="margin-bottom: 1rem; font-size: 2rem;">Total Income</b>
+            <p style="margin-bottom: 0.5rem; margin-top: 0;">{{currency}} {{total_income}} </p>
+            <a href="/income_detail">See More</a>
+        </div>
+        <div style="text-align: center; border: 1px solid black; border-radius: 9px; padding: 0.3rem;">
+            <b style="margin-bottom: 1rem; font-size: 2rem;">Total Expense</b>
+            <p style="margin-bottom: 0.5rem; margin-top: 0;">{{currency}} {{total_expense}} </p>
+            <a href="/expense_detail">See More</a>
+        </div>
+        <div style="text-align: center; border: 1px solid black; border-radius: 9px; padding: 0.3rem;">
+            <b style="font-size: 2rem; margin-bottom: 1rem;">Total Borrowings</b>
+            <p style="margin-bottom: 0.5rem; margin-top: 0;">{{currency}} {{total_borrow}} </p>
+            <a href="/borrow_detail">See More</a>
+        </div>
+        <div style="text-align: center; border: 1px solid black; border-radius: 9px; padding: 0.3rem;">
+            <b style="font-size: 2rem; margin-bottom: 1rem;">Total Loan</b>
+            <p style="margin-bottom: 0.5rem; margin-top: 0;">{{currency}} {{total_loan}} </p>
+            <a href="/loan_detail">See More</a>
+        </div>
+        <div style="text-align: center; border: 1px solid black; border-radius: 9px; padding: 0.3rem;">
+            <b style="font-size: 2rem; margin-bottom: 1rem;">Current Balance</b>
+            <p style="margin-bottom: 0.5rem; margin-top: 0;">{{currency}} {{current_balance}} </p>
+        </div>
+    </div>
+    <hr style="margin-top: 2rem;">
+    <a href="/home" style="font-size: 2rem; margin-top: 1rem;">Back</a>
+
+</body>
